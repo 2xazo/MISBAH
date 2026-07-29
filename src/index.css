@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "Noto Kufi Arabic", system-ui, sans-serif;
+  --font-display: "Noto Kufi Arabic", "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  --color-ivory: #F7F3EC;
+  --color-cream: #F0EBE1;
+  --color-sand: #E8DFD0;
+  --color-sand-dark: #D4C4A8;
+  --color-brown: #5C4033;
+  --color-brown-deep: #3D2B1F;
+  --color-charcoal: #2C2420;
+  --color-muted-green: #5A6B4F;
+  --color-muted-green-light: #7A8B6F;
+  --color-gold: #C4A574;
+  --color-gold-soft: #D4BC8E;
+  --color-beige-text: #E8DFD0;
+
+  --shadow-soft: 0 4px 24px rgba(61, 43, 31, 0.06);
+  --shadow-card: 0 8px 32px rgba(61, 43, 31, 0.08);
+  --shadow-hover: 0 12px 40px rgba(61, 43, 31, 0.12);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-sand);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body,
+  .dark {
+    background-color: #1A1512;
+    color: var(--color-beige-text);
+  }
+
+  .dark * {
+    border-color: #3A3028;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
